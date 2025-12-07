@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <filter id="s" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#s)">
+    <circle cx="32" cy="32" r="16" fill="#FFD166"/>
+    <ellipse cx="24" cy="32" rx="10" ry="6" fill="rgba(0,0,0,0.2)"/>
+    <circle cx="38" cy="28" r="3" fill="#111"/>
+    <polygon points="48,32 58,36 58,28" fill="#F2994A"/>
+  </g>
+</svg>
