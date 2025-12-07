@@ -1,6 +1,6 @@
 # Flappy Bobo
 
-A fast, canvas‑powered Flappy Bird–style game built with React + Vite. Optimized for 60fps, full‑screen play, and mobile/touch.
+A fast, canvas‑powered Flappy Bird–style game built with React + Vite. Optimized for 60fps, full‑screen play, and mobile/touch. Currently in web app phase. 
 
 ## Overview
 - Single‑player arcade gameplay with hit/drop/ground game‑over flow.
