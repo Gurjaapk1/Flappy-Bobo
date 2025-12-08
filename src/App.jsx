@@ -112,14 +112,26 @@ export default function FlappyBird() {
     if (!runningRef.current) setRunning(true);
   }, []);
 
+  // Trigger a brief sprite change to tongue-out for mouse/touch/button flaps
+  const tongueBurst = useCallback(() => {
+    setSpaceDown(true);
+    setTimeout(() => setSpaceDown(false), 140);
+  }, []);
+
+  // Compose a flap that also triggers the tongue burst (non-key inputs)
+  const flapWithTongue = useCallback(() => {
+    flap();
+    tongueBurst();
+  }, [flap, tongueBurst]);
+
   const togglePause = useCallback(() => {
     if (gameOverRef.current) return;
     setRunning(r => !r);
   }, []);
 
   // input bindings with memoized handlers
-  const handleMouseDown = useCallback(() => flap(), [flap]);
-  const handleTouchStart = useCallback(() => flap(), [flap]);
+  const handleMouseDown = useCallback(() => flapWithTongue(), [flapWithTongue]);
+  const handleTouchStart = useCallback(() => flapWithTongue(), [flapWithTongue]);
   const handleKeyDown = useCallback((e) => {
     if (e.code === "Space" || e.key === " ") {
       e.preventDefault();
@@ -443,7 +455,7 @@ export default function FlappyBird() {
           gameOver={gameOver}
           onReset={resetGame}
           onPauseToggle={togglePause}
-          onFlap={flap}
+          onFlap={flapWithTongue}
           onShowLeaderboard={() => setShowLeaderboard(true)}
         />
         {showLeaderboard && (
