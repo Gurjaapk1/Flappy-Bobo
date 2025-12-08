@@ -1,0 +1,32 @@
+name: Flappy Bobo deployment to GCS
+
+on:
+  push:
+    branches:
+      - deployment  
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build the project
+        run: npm run build
+
+      - name: Deploy to Google Cloud Storage
+        uses: google-github-actions/deploy-cloud-storage@v0
+        with:
+          bucket: 'flappy-bobo-gskalra'   
+          source: 'dist'
+          service_account_key: ${{ secrets.GCPSERVICEACC }}  
