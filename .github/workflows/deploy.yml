@@ -3,14 +3,14 @@ name: Flappy Bobo deployment to GCS
 on:
   push:
     branches:
-      - deployment  
+      - deployment   # Only deploy when you push to this branch
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v3
 
       - name: Set up Node.js
@@ -21,12 +21,19 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build the project
+      - name: Build project
         run: npm run build
 
-      - name: Deploy to Google Cloud Storage
-        uses: google-github-actions/deploy-cloud-storage@v0
+      # --- Authenticate to Google Cloud ---
+      - name: Authenticate to GCP
+        uses: google-github-actions/auth@v2
         with:
-          bucket: 'flappy-bobo-gskalra'   
-          source: 'dist'
-          service_account_key: ${{ secrets.GCPSERVICEACC }}  
+          credentials_json: ${{ secrets.GCPSERVICEACC }}
+
+      # --- Upload build to GCS ---
+      - name: Upload to GCS bucket
+        uses: google-github-actions/upload-cloud-storage@v1
+        with:
+          path: dist      
+          destination: flappy-bobo-gskalra    # your bucket name
+          parent: false   
